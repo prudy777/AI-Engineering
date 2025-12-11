@@ -1,0 +1,126 @@
+Exercise: “Pass or Fail — End-to-End ML”
+Part A — Make the data
+
+Create a small dataset with three columns:
+
+hours_studied (0–12)
+
+sleep_hours (3–9)
+
+passed (0/1 label)
+
+Hidden rule idea (don’t overthink): more study helps, decent sleep helps a bit, too much of both together slightly hurts.
+
+Goal check: Print the first 5 rows to confirm you have realistic numbers and a mix of 0s and 1s.
+
+Part B — Train/test split
+
+Split into train (75%) and test (25%). Keep a fixed random seed.
+
+Goal check: Confirm train and test both contain 0s and 1s (class balance looks similar).
+
+Part C — Build the model pipeline
+
+Build a 3-step pipeline:
+
+Step 1: Add interaction/quadratic features (degree 1 vs 2 to be tried later).
+
+Step 2: Scale features.
+
+Step 3: Logistic Regression (enough iterations to converge).
+
+Goal check: Pipeline object prints nicely; no errors.
+
+Part D — Hyperparameter search
+
+Use cross-validation to try:
+
+polynomial degree: 1 vs 2
+
+C: a few values (e.g., smaller→more strict, larger→more flexible)
+
+Score with ROC-AUC.
+
+Goal check: Write down the best params and CV best ROC-AUC.
+
+Part E — Evaluate on test set
+
+With the best model, get predicted probabilities on the test set.
+
+Convert probabilities to labels with threshold = 0.50.
+
+Compute and write down:
+
+Accuracy, Precision, Recall, F1, ROC-AUC
+
+Confusion matrix
+
+Goal check: Answer: “Which is higher—precision or recall? Why might that be?”
+
+Part F — Draw two pictures
+
+ROC curve: plot it and visually confirm it’s well above the diagonal.
+
+Decision surface: make a 2-D color map over (hours, sleep) showing P(pass); scatter your test points on top (color by actual 0/1).
+
+Goal check: Write one sentence on what region looks like “likely pass” (e.g., “higher hours + moderate sleep”).
+
+Part G — Find the best threshold
+
+Sweep thresholds from 0.00 → 1.00 (e.g., 50 evenly spaced values).
+
+For each threshold, compute Precision, Recall, and F1.
+
+Plot Precision (blue), Recall (green), F1 (red) vs threshold.
+
+Pick the threshold that maximizes F1. Note its value and the corresponding metrics.
+
+Goal check: Compare metrics at 0.50 vs at best threshold. Which would you use in real life? Why?
+
+Part H — Visualize predictions at the best threshold
+
+Re-plot the scatter of (hours, sleep):
+
+Color by actual label (green=pass, red=fail).
+
+Draw a black ring around points your model predicts pass at the best threshold.
+
+Goal check: Count (roughly) how many:
+
+True Positives (green with ring)
+
+False Positives (red with ring)
+
+False Negatives (green without ring)
+
+Part I — Stress tests (mini experiments)
+
+Class imbalance test: Remove some positive examples so passes are rarer. Re-fit quickly and see how the best threshold/metrics change.
+
+High threshold corner case: Try a very high threshold (e.g., 0.95) and observe:
+
+No predicted positives → precision becomes undefined → handle by setting undefined metrics to 0 (you already learned the fix).
+
+More data: Double your dataset size and repeat the plots. Are curves smoother? Does best threshold move?
+
+Part J — Write your mini report (5–10 sentences)
+
+State:
+
+Best params from CV and why you think they helped.
+
+Test metrics at 0.50 vs best threshold.
+
+What the ROC curve and decision surface tell you.
+
+Your final chosen threshold and the trade-off you accepted (e.g., “I preferred higher precision to avoid false passes”).
+
+What “good” looks like (sanity targets)
+
+CV ROC-AUC: ≈ 0.80–0.90 on synthetic data is typical.
+
+Test ROC-AUC: ≈ 0.75–0.85 is healthy.
+
+Best threshold: usually not exactly 0.50 (often ~0.55–0.65).
+
+Your F1 at best threshold should beat F1 at 0.50.

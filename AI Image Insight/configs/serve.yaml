@@ -1,0 +1,20 @@
+# configs/serve.yaml
+paths:
+  classifier_model: models/classifier/model.weights.h5
+  detector_model: "models/detector/yolov8n.pt"
+  labels_path: "models/classifier/labels.json"
+  artifacts_dir: "artifacts"
+
+runtime:
+  img_size_classifier: 224
+  img_size_detector: 640
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  gradcam_last_conv: "top_conv"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+
+monitoring:
+  metrics_db_path: "artifacts/metrics.sqlite"
